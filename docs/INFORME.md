@@ -180,7 +180,7 @@ PayPal falso que puntúa 100).
 Requisitos: Python 3.10+ y Git.
 
 ```bash
-git clone <URL_DEL_REPOSITORIO>
+git clone https://github.com/Babayagga-bite/phishscope
 cd phishscope
 python3 -m venv .venv
 source .venv/bin/activate
@@ -259,7 +259,7 @@ Hetzner (≈ 5 €/mes) con:
 
 ```bash
 # En el servidor
-git clone <URL_DEL_REPOSITORIO> && cd phishscope
+git clone https://github.com/Babayagga-bite/phishscope && cd phishscope
 python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
 gunicorn -w 2 -b 127.0.0.1:8000 "phishscope.web:create_app()"
 ```

@@ -49,7 +49,7 @@ Analizando 3 correos de ejemplo...
 Requisitos: Python 3.10 o superior.
 
 ```bash
-git clone <URL_DEL_REPOSITORIO>
+git clone https://github.com/Babayagga-bite/phishscope
 cd phishscope
 python3 -m venv .venv
 source .venv/bin/activate
