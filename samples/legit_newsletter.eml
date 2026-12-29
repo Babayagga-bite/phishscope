@@ -1,0 +1,20 @@
+Return-Path: <news@ejemplo.com>
+Received: from smtp.ejemplo.com (smtp.ejemplo.com [203.0.113.10])
+	by mx.example.com (Postfix) with ESMTPS id 9A1C2D
+	for <cliente@example.com>; Tue, 22 Dec 2026 18:02:11 +0100
+Authentication-Results: mx.example.com; spf=pass smtp.mailfrom=ejemplo.com;
+	dkim=pass header.d=ejemplo.com; dmarc=pass header.from=ejemplo.com
+From: "Equipo de Ejemplo" <news@ejemplo.com>
+Reply-To: news@ejemplo.com
+To: cliente@example.com
+Subject: Novedades de diciembre
+Date: Tue, 22 Dec 2026 18:02:05 +0100
+MIME-Version: 1.0
+Content-Type: text/html; charset="utf-8"
+
+<html><body>
+<p>Hola:</p>
+<p>Ya está disponible el resumen mensual con las últimas entradas del blog.</p>
+<a href="https://ejemplo.com/blog">Leer el blog</a>
+<p>Gracias por seguirnos.</p>
+</body></html>
