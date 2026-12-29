@@ -3,7 +3,7 @@
 from pathlib import Path
 
 from phishscope.analyzer.email_analyzer import analyze_email
-from phishscope.analyzer.report import to_dict, to_json
+from phishscope.analyzer.report import render_html_report, to_dict, to_json
 
 SAMPLES = Path(__file__).resolve().parent.parent / "samples"
 
@@ -59,3 +59,11 @@ def test_json_serializable():
     data = to_dict(result)
     assert data["score"] == result.score
     assert isinstance(to_json(result), str)
+
+
+def test_html_report_generated():
+    result = analyze_email(load("phishing_paypal.eml"))
+    report = render_html_report(result, kind="email")
+    assert "PhishScope" in report
+    assert "Indicadores" in report
+    assert "192.0.2.15" in report
