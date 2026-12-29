@@ -2,7 +2,7 @@
 
 ## PhishScope: analizador de correos y enlaces de phishing
 
-**Autor:** Ajolote
+**Autor:** Manuel Alexander Roca Gonzalez
 **Modalidad:** práctica individual
 **Asignatura:** Desarrollo de una herramienta con inteligencia artificial
 **Fecha:** diciembre de 2026
@@ -242,15 +242,15 @@ antes de darlo por bueno.
 
 ## 10. Reparto del trabajo
 
-Al ser una práctica **individual**, Ajolote es responsable de:
+Al ser una práctica **individual**, Manuel Alexander Roca Gonzalez es responsable de:
 
 | Tarea | Persona |
 |---|---|
-| Idea, diseño y arquitectura | Ajolote |
-| Desarrollo de los analizadores | Ajolote (con asistencia de IA) |
-| Interfaz web y CLI | Ajolote (con asistencia de IA) |
-| Pruebas y corrección de errores | Ajolote |
-| Documentación y vídeo | Ajolote |
+| Idea, diseño y arquitectura | Manuel Alexander Roca Gonzalez |
+| Desarrollo de los analizadores | Manuel Alexander Roca Gonzalez (con asistencia de IA) |
+| Interfaz web y CLI | Manuel Alexander Roca Gonzalez (con asistencia de IA) |
+| Pruebas y corrección de errores | Manuel Alexander Roca Gonzalez |
+| Documentación y vídeo | Manuel Alexander Roca Gonzalez |
 
 ## 11. Despliegue en producción (opcional)
 
