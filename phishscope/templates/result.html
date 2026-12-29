@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Resultado · PhishScope{% endblock %}
+{% block content %}
+{% set colors = {"Bajo": "#2ecc71", "Medio": "#f1c40f", "Alto": "#ff7a45", "Crítico": "#ff2d55"} %}
+{% set color = colors.get(result.level, "#8b94ad") %}
+<section class="card">
+  <div class="score-row">
+    <div class="score-num" style="color: {{ color }}">{{ result.score }}<span>/100</span></div>
+    <div class="score-meta">
+      <span class="badge" style="border-color: {{ color }}; color: {{ color }}">{{ result.level }}</span>
+      <div class="bar"><div style="width: {{ result.score }}%; background: {{ color }}"></div></div>
+    </div>
+  </div>
+
+  {% if kind == "email" %}
+  <table class="meta">
+    <tr><th>Asunto</th><td>{{ result.subject or "—" }}</td></tr>
+    <tr><th>De</th><td>{{ result.sender_display }} &lt;{{ result.sender }}&gt;</td></tr>
+    <tr><th>Reply-To</th><td>{{ result.reply_to or "—" }}</td></tr>
+    <tr><th>Return-Path</th><td>{{ result.return_path or "—" }}</td></tr>
+    <tr><th>Autenticación</th><td>
+      {% if result.authentication %}
+        {% for k, v in result.authentication.items() %}
+          <span class="chip {{ 'chip-bad' if v in ('fail', 'softfail') else 'chip-ok' }}">{{ k|upper }}={{ v }}</span>
+        {% endfor %}
+      {% else %}sin datos{% endif %}
+    </td></tr>
+    {% if result.attachments %}
+    <tr><th>Adjuntos</th><td>{{ result.attachments|join(", ") }}</td></tr>
+    {% endif %}
+  </table>
+  {% else %}
+  <table class="meta">
+    <tr><th>URL</th><td class="mono">{{ result.url }}</td></tr>
+    <tr><th>Host</th><td class="mono">{{ result.host or "—" }}</td></tr>
+    <tr><th>Dominio registrado</th><td class="mono">{{ result.registered_domain or "—" }}</td></tr>
+  </table>
+  {% endif %}
+
+  <h2>Indicadores ({{ result.findings|length }})</h2>
+  {% if result.findings %}
+  <ul class="findings">
+    {% for f in result.findings %}
+    <li class="sev-{{ f.severity }}">
+      <div class="finding-head"><strong>{{ f.title }}</strong><span class="pts">+{{ f.points }}</span></div>
+      {% if f.detail %}<p>{{ f.detail }}</p>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="muted">Sin indicadores sospechosos.</p>
+  {% endif %}
+
+  {% if kind == "email" and result.urls %}
+  <h2>Enlaces analizados</h2>
+  <table class="urls">
+    <tr><th>Puntuación</th><th>Nivel</th><th>URL</th></tr>
+    {% for u in result.urls|sort(attribute="score", reverse=true) %}
+    <tr><td>{{ u.score }}/100</td><td>{{ u.level }}</td><td class="mono">{{ u.url }}</td></tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+
+  <details>
+    <summary>Ver resultado en JSON</summary>
+    <pre>{{ json_result }}</pre>
+  </details>
+</section>
+<a class="back" href="/">← Analizar otro correo o URL</a>
+{% endblock %}

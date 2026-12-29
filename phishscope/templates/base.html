@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}PhishScope{% endblock %}</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #121a30;
+      --panel-2: #0e1526;
+      --text: #e8ecf8;
+      --muted: #8b94ad;
+      --accent: #00e5c3;
+      --border: #22304d;
+      --ok: #2ecc71;
+      --bad: #ff2d55;
+      --warn: #f1c40f;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1200px 600px at 20% -10%, #14204a 0%, var(--bg) 55%),
+        var(--bg);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      display: flex; align-items: baseline; gap: 12px;
+      padding: 22px 32px; border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      font-size: 1.4rem; font-weight: 700; color: var(--accent);
+      text-decoration: none; letter-spacing: .5px;
+    }
+    .tag { color: var(--muted); font-size: .85rem; }
+    main { max-width: 880px; width: 100%; margin: 0 auto; padding: 32px 20px 56px; flex: 1; }
+    footer { text-align: center; color: var(--muted); font-size: .8rem; padding: 20px; border-top: 1px solid var(--border); }
+    h1 { margin: 0 0 8px; font-size: 1.5rem; }
+    h2 { margin: 26px 0 10px; font-size: 1.05rem; color: var(--accent); }
+    .muted { color: var(--muted); }
+    .card {
+      background: linear-gradient(180deg, var(--panel), var(--panel-2));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+    .mode { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+    .mode label {
+      padding: 8px 16px; border: 1px solid var(--border); border-radius: 999px;
+      cursor: pointer; color: var(--muted); user-select: none; font-size: .9rem;
+    }
+    .mode label:has(input:checked) {
+      background: var(--accent); color: #06251f; border-color: var(--accent); font-weight: 600;
+    }
+    .mode input { display: none; }
+    textarea {
+      width: 100%; min-height: 220px; resize: vertical;
+      background: #0a0f1d; color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px; padding: 14px;
+      font-family: ui-monospace, "Cascadia Code", monospace; font-size: .88rem; line-height: 1.45;
+    }
+    textarea:focus { outline: 1px solid var(--accent); }
+    .row { display: flex; align-items: center; gap: 16px; margin-top: 14px; flex-wrap: wrap; }
+    .row input[type="file"] { color: var(--muted); font-size: .85rem; max-width: 260px; }
+    .check { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: .85rem; }
+    button {
+      margin-left: auto;
+      background: var(--accent); color: #06251f; font-weight: 700;
+      border: none; border-radius: 10px; padding: 12px 26px;
+      font-size: .95rem; cursor: pointer;
+    }
+    button:hover { filter: brightness(1.12); }
+    .hints { margin-top: 26px; color: var(--muted); font-size: .9rem; }
+    .hints h2 { color: var(--text); }
+    .score-row { display: flex; align-items: center; gap: 26px; flex-wrap: wrap; }
+    .score-num { font-size: 3rem; font-weight: 800; line-height: 1; }
+    .score-num span { font-size: 1rem; color: var(--muted); font-weight: 400; }
+    .score-meta { flex: 1; min-width: 220px; }
+    .badge {
+      display: inline-block; border: 1px solid; border-radius: 999px;
+      padding: 2px 14px; font-weight: 700; margin-bottom: 10px;
+    }
+    .bar { height: 10px; background: #0a0f1d; border-radius: 999px; overflow: hidden; }
+    .bar div { height: 100%; border-radius: 999px; }
+    table.meta, table.urls { width: 100%; border-collapse: collapse; margin-top: 18px; font-size: .9rem; }
+    table.meta th, table.meta td, table.urls th, table.urls td {
+      text-align: left; padding: 8px; border-bottom: 1px solid var(--border); vertical-align: top;
+    }
+    table.meta th { color: var(--muted); font-weight: 500; width: 160px; }
+    .mono { font-family: ui-monospace, monospace; word-break: break-all; }
+    .chip {
+      display: inline-block; padding: 1px 10px; border-radius: 999px;
+      font-size: .78rem; font-weight: 600; margin: 2px 4px 2px 0;
+    }
+    .chip-ok { background: rgba(46, 204, 113, .15); color: var(--ok); }
+    .chip-bad { background: rgba(255, 45, 85, .15); color: var(--bad); }
+    ul.findings { list-style: none; padding: 0; margin: 0; }
+    ul.findings li {
+      background: var(--panel-2); border: 1px solid var(--border);
+      border-left: 4px solid var(--muted); border-radius: 8px;
+      padding: 12px 16px; margin: 10px 0;
+    }
+    ul.findings li p { margin: 6px 0 0; color: #b8c1d9; font-size: .88rem; }
+    .finding-head { display: flex; justify-content: space-between; gap: 12px; }
+    .pts { color: var(--accent); font-weight: 700; }
+    .sev-alta { border-left-color: var(--bad) !important; }
+    .sev-media { border-left-color: #ff7a45 !important; }
+    .sev-baja { border-left-color: var(--warn) !important; }
+    details { margin-top: 24px; color: var(--muted); font-size: .85rem; }
+    details pre {
+      background: #0a0f1d; border: 1px solid var(--border); border-radius: 10px;
+      padding: 14px; overflow: auto; color: var(--text); font-size: .8rem;
+    }
+    .back { display: inline-block; margin-top: 22px; color: var(--accent); text-decoration: none; }
+    .back:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="logo" href="/">🐟 PhishScope</a>
+    <span class="tag">analizador de correos y enlaces de phishing</span>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  <footer>Herramienta educativa · no sustituye el criterio de un analista de seguridad</footer>
+</body>
+</html>

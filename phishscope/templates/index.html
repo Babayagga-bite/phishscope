@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}PhishScope · analizador de phishing{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Analiza un correo o una URL</h1>
+  <p class="muted">Pega el código fuente de un correo (.eml), sube el archivo o introduce una URL sospechosa.</p>
+  <form method="post" action="/analyze" enctype="multipart/form-data">
+    <div class="mode">
+      <label><input type="radio" name="mode" value="email" checked> Correo completo</label>
+      <label><input type="radio" name="mode" value="url"> URL</label>
+    </div>
+    <textarea name="content" placeholder="Pega aquí el correo (.eml) o la URL..."></textarea>
+    <div class="row">
+      <input type="file" name="file" accept=".eml,.txt">
+      <label class="check"><input type="checkbox" name="network"> Comprobaciones DNS</label>
+      <button type="submit">Analizar</button>
+    </div>
+  </form>
+</section>
+<section class="hints">
+  <h2>Cómo obtener el .eml de un correo</h2>
+  <p>En Gmail: abre el correo → «Más» (⋮) → «Mostrar original» y copia el texto completo.
+     En Thunderbird: «Guardar como» → archivo .eml.
+     También puedes analizar solo una URL sospechosa sin necesidad de correo.</p>
+</section>
+{% endblock %}
